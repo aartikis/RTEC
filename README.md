@@ -6,29 +6,18 @@ RTEC is an open-source [Event Calculus](https://en.wikipedia.org/wiki/Event_calc
 
 RTEC comes with ABSOLUTELY NO WARRANTY. This is free software, and you are welcome to redistribute it under certain conditions; see the [GNU Lesser General Public License v3 for more details](http://www.gnu.org/licenses/lgpl-3.0.html).
 
-# Features
-- Interval-based.
-- Sliding window reasoning.
-- Interval manipulation constructs for non-inertial fluents.
-- Caching for hierarchical knowledge bases.
-- Support for out-of-order data streams.
-- Indexing for handling efficiently irrelevant data.
+# Documentation Contents
 
-# Applications
-
-RTEC has been used for:
-- [Activity recognition.](http://cer.iit.demokritos.gr/blog/applications/activity_recognition/)
-- [City transport & traffic management.](http://cer.iit.demokritos.gr/publications/papers/2013/artikis-BG.pdf)
-
-Links for downloading datasets for each application are provided in this repository under /examples.
-
-# File Description
-
-To run RTEC you need the files in the /src directory.
-
-The /examples directory is **optional** and includes patterns and sample datasets for experimentation. 
-
-Scripts for executing RTEC on data streams of the aforementioned applications are available in /execution scripts. 
+1. [Features](docs/features.md)
+2. [Applications](docs/applications.md)
+3. [File Description](file-description.md)
+4. Running RTEC
+   1. [Execution in Prolog](prolog-execution.md)
+      1. Requirements
+      2. Running an Existing Application
+      3. Running a New Application 
+5. [Feedback](feedback.md)
+6. [Documentation](documentation.md)
 
 # Running RTEC
 
@@ -103,15 +92,6 @@ To run RTEC on a custom application, follow these steps:
 6. ``` continuousQueries(applicationName). ```, where "applicationName" matches with the second argument of the head of the rule you added in "handleApplication.prolog". "continuousQueries.prolog" invokes handleApplication/10, using the application name specified by the user, to fetch the parameters of the experiment and consult the necessary files. Afterwards, the script executes RTEC to perform continuous stream reasoning on the input event streams specified in the application's definition (handleApplication rule).
 
 7. Go to "examples/customApplicationName/results" and see the output files of the execution.
-
-# Feedback 
-
-For more information and feedback, do not hesitate sending us an [email](mailto:a.artikis@gmail.com,periklismant1@gmail.com?subject=[GitHub]%20RTEC%20Feedback) or adding an issue in this repository.
-
-# Documentation
-
-- Artikis A., Sergot M. and Paliouras G. [An Event Calculus for Event Recognition](http://cer.iit.demokritos.gr/publications/papers/2015/artikis-TKDE14.pdf). IEEE Transactions on Knowledge and Data Engineering (TKDE), 27(4):895-908, 2015.
-- [User manual of RTEC](https://github.com/aartikis/RTEC/blob/master/RTEC_manual.pdf).
 
 # Related Software
 - [iRTEC](https://github.com/eftsilio/Incremental_RTEC): Incremental RTEC. iRTEC supports incremental reasoning, handling efficiently the delays and retractions in data streams.
