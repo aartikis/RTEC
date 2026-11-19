@@ -13,6 +13,7 @@ examples/maritime-imis/*
 examples/*/resources/graphs/*.png
 examples/*/resources/graphs/*.dot
 examples/maritime/scripts/*
+examples/argumentation/*
 ehthumbs.db
 Icon?
 Thumbs.db
