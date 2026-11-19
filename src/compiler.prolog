@@ -14,7 +14,7 @@
 :- discontiguous compileHoldsAtTree/3, findChildren/3. 
 
 % these predicates may appear discontiguously in the input rules and declarations files.
-:- discontiguous event/1, inputEntity/1, index/2, simpleFluent/1, outputEntity/1, sDFluent/1, initiatedAt/2, terminatedAt/2, holdsFor/3, happensAt/2, grounding/1, dgrounded/2, initiatedAt/4, terminatedAt/4, fi/3, p/1, holdsFor/2, initially/1, initiates/3, terminates/3.
+:- discontiguous event/1, inputEntity/1, index/2, simpleFluent/1, outputEntity/1, sDFluent/1, initiatedAt/2, terminatedAt/2, holdsFor/3, happensAt/2, grounding/1, dgrounded/2, initiatedAt/4, terminatedAt/4, fi/3, ft/2, p/1, holdsFor/2, initially/1, initiates/3, terminates/3.
 
 % these predicates may or may not appear in the input rules and declarations files.
 :- dynamic initially/1, initiatedAt/2, initiatedAt/4, terminatedAt/2, terminatedAt/4, initiates/3, terminates/3, happensAt/2, holdsFor/2, holdsAt/2, grounding/1, cyclic/1, collectIntervals/1, buildFromPoints/1, internalEntity/1, simpleFluent/1, sDFluent/1, event/1, outputEntity/1, inputEntity/1, index/2, dynamicDomain/1, allen_count/1.
@@ -132,7 +132,7 @@ indexOf(Index, Entity):-
 %	- Optionally, collectIntervals/buildFromPoints/points declarations statiting whether the input statically determined fluents arrive in time-points or intervals.
 compileEventDescription(InputDescription, OutputDescription):-
 	consult(InputDescription),
-	tell(OutputDescription),
+        tell(OutputDescription),
 	processRules.
 
 % compile fi/3 should come first..
@@ -156,6 +156,8 @@ compileEventDescription(_, _) :- compileHoldsAt.
 compileEventDescription(_, _) :- compileHappensAt.
 % compile fi/3 and p/1 facts
 compileEventDescription(_,_) :- compileFI.
+% compile ft/2 and p/1 facts
+compileEventDescription(_,_) :- compileFT.
 % compile collectIntervals/1 declarations: 
 % combine collectIntervals/1, grounding/1 and indexOf/2 to produce collectIntervals2/2
 compileEventDescription(_, _) :- compileCollectIntervals.
@@ -211,7 +213,7 @@ compileEventDescription(_, _, _) :-  told, !.
 compileInitially :-
 	clause(initially(F=V), Body),	
 	\+ var(F),
-	T = -1,
+        T = -1,
 	(
 		Body = (true),
 		BodyWithTimeSpan = (T1=<T, T<T2) 
@@ -345,6 +347,17 @@ compileFI :-
 	(Body\=true -> (tab(5), write(Body), write(','), nl); true),
         (clause(grounding(F1=V1), _) -> (tab(5), write('grounding('), write(F1=V1), write('),\n')); true),
         (clause(grounding(F2=V2), _) -> (tab(5), write('grounding('), write(F2=V2), write(').\n\n')); true),
+        fail.
+
+% compile ft/2 facts.
+% p/1 facts do not need any modifications (the arguments of the fluent are always when invoking p/1, because it is always preceeded by ft/2).
+% So, we compile p/1 using the compileAnythingElse clause.
+compileFT :-
+	clause(ft(F=V, R), Body),
+	write(ft(F=V, R)),
+        ((Body=true, \+ clause(grounding(F=V), _)) -> write('.\n\n') ; write(':-\n')),
+	(Body\=true -> (tab(5), write(Body), write(','), nl); true),
+        (clause(grounding(F=V), _) -> (tab(5), write('grounding('), write(F=V), write(').\n\n')); true),
         fail.
 
 % unused
@@ -1033,6 +1046,7 @@ unwrapSimpleFluent(terminatedAt(U, _, _, _), U).
 unwrapSimpleFluent(initiates(_, U, _), U).
 unwrapSimpleFluent(terminates(_, U, _), U).
 unwrapSimpleFluent(fi(_, U, _), U).
+unwrapSimpleFluent(ft(U, _), U).
 unwrapSimpleFluent(initially(U), U).
 
 % unwrapOutputSDFluent(?EntityPredicate, ?SDFluent)
@@ -1061,6 +1075,7 @@ entityPredicate(P):-
 initiatesOrTerminates(initiates(_,_,_)).
 initiatesOrTerminates(terminates(_,_,_)).
 deadlinesPredicate(fi(_,_,_)).
+deadlinesPredicate(ft(_,_)).
 
 %  This is the first step of the compilation. 
 %  We derive and assert all possible entity declarations based on the input file. 
@@ -2129,18 +2144,18 @@ deriveFluentLevel:-
         %write('printing fluent cycles...'), nl,
         %findall(Cycle, (fluentCycle(Cycle), write(fluentCycle(Cycle)), nl), _),
     findSCCsOfFluentDependencyGraph,
-        %write('printing sccs of fluent dependency graph...'), nl,
-        %findall(SCC, (fluentscc(SCC), write(fluentscc(SCC)), nl), _),
+    %write('printing sccs of fluent dependency graph...'), nl,
+    %   findall(SCC, (fluentscc(SCC), write(fluentscc(SCC)), nl), _),
     findEdgesInFluentContractedGraph,
-        %write('printing edges of contracted fluent dependency graph...'), nl,
-        %findall((SCC1, SCC2), (fluentsccedge(SCC1, SCC2), write(fluentsccedge(SCC1, SCC2)), nl), _),
+    %   write('printing edges of contracted fluent dependency graph...'), nl,
+    %   findall((SCC1, SCC2), (fluentsccedge(SCC1, SCC2), write(fluentsccedge(SCC1, SCC2)), nl), _),
     findFluentSCCLevel,
-        %write('printing levels of fluents...'), nl,
-        %findall(F, (fluentLevel(F, Level), write(fluentLevel(F, Level)), nl), _),
-        %findall(SCC, (fluentscc(SCC), fluentsccLevel(SCC, Level), write(fluentsccLevel(SCC, Level)), nl), _),
+    %   write('printing levels of fluents...'), nl,
+    %   findall(F, (fluentLevel(F, Level), write(fluentLevel(F, Level)), nl), _),
+    %   findall(SCC, (fluentscc(SCC), fluentsccLevel(SCC, Level), write(fluentsccLevel(SCC, Level)), nl), _),
     getComponents.
-        %write('printing levels of components...'), nl,
-        %findall(C, (component(C), componentLevel(C, Level), write(component(C, Level)), nl), _).
+    %   write('printing levels of components...'), nl,
+    %   findall(C, (component(C), componentLevel(C, Level), write(component(C, Level)), nl), _).
 
 isFluentOrEvent(U):-
     isFluent(U).
@@ -2164,7 +2179,7 @@ assertFluentDependencies:-
 
 assertCyclesInFluentDependencies:-
     % For each simple fluent F1, assert all cyclic paths that start and end at F.
-    findall(F1, (isFluentOrEvent(F1), deriveCyclesOfFluent(F1, CycleOfF1), assertz(fluentCycle(CycleOfF1))), _).
+    findall(F1, (isFluentOrEvent(F1), deriveCyclesOfFluent(F1, CycleOfF1), (\+fluentCycle(CycleOfF1), assertz(fluentCycle(CycleOfF1)); fluentCycle(CycleOfF1))), _).
 
 deriveCyclesOfFluent(StartNode, CycleOfStartNode):-
     deriveCyclesOfFluent0(StartNode, CurrentNode, [], CycleOfStartNode),
@@ -2218,7 +2233,7 @@ findEdgesInFluentContractedGraph:-
     % The vertices of these new edges are marked with the CDCs of the dependency graph.
     findall((F1,F2), (fluentDependency(F1,F2), inFluentSCC(F1,SCC1), inFluentSCC(F2,SCC2), \+ SCC1=SCC2, \+ fluentsccedge(SCC1, SCC2), assertz(fluentsccedge(SCC1, SCC2))), _).
 
-getFluentSCCLevel(FluentSCC, 0):-
+getFluentSCCLevel(FluentSCC, 1):-
     \+ fluentsccedge(_, FluentSCC), !.
 
 getFluentSCCLevel(FluentSCC, Level):-
@@ -2484,18 +2499,32 @@ fdependencyUndirected(U1, U2):-
 fdependencyUndirected(U1, U2):-
     fdependency(U2, U1).
 
-fpath(U1, U2):-
-    fdependencyUndirected(U1, U2), !.
+%fpath(U1, U2):-
+    %fdependencyUndirected(U1, U2), !.
 
-fpath(U1, U2):-
-    fdependencyUndirected(U1, Z),
-    fpath(Z, U2), !.
+%fpath(U1, U2):-
+    %fdependencyUndirected(U1, Z),
+    %fpath(Z, U2), !.
 
-deriveFRDWCC(F=V, [F=V]):-
-    \+ fdependencyUndirected(F=V,_), !.
+% BFS over undirected f-edges, tracking visited to avoid loops
+bfsUndirected([], Visited, Visited).
+bfsUndirected([Node|Queue], Visited, Result) :-
+    (member(Node, Visited) ->
+        bfsUndirected(Queue, Visited, Result)
+    ;
+        findall(N, fdependencyUndirected(Node, N), Neighbors),
+        append(Queue, Neighbors, NewQueue),
+        bfsUndirected(NewQueue, [Node|Visited], Result)
+    ).
 
-deriveFRDWCC(F=V, [F=V|FRDWCC]):-
-    findall(U, fpath(U, F=V), FRDWCC).
+deriveFRDWCC(F=V, WCC) :-
+    bfsUndirected([F=V], [], WCC).
+
+%deriveFRDWCC(F=V, [F=V]):-
+%    \+ fdependencyUndirected(F=V,_), !.
+
+%deriveFRDWCC(F=V, [F=V|FRDWCC]):-
+%    findall(U, fpath(U, F=V), FRDWCC).
     
 findWCCsOfFReducedGraph:-
     % The f-contracted graph contains one vertex for each WCC of the f-reduced graph. These WCCs are stored in frdwcc/1 facts.
@@ -2560,17 +2589,13 @@ inAnyCyclicPathOf(FRDWCC, FinalEntities):-
 inSCC(FRDWCC):-
 	fcdscc(SCC), member(FRDWCC, SCC).
 
-% For each cyclic simple fluent whose SCCs have not been derived at a previous step, compute and assert its SCC.
+    % For each cyclic simple fluent whose SCCs have not been derived at a previous step, compute and assert its SCC.
 findSCCsInFCD:-
-	findall(FRDWCC, 
-		(frdwcc(FRDWCC), isCyclic(FRDWCC), 
-		\+ inSCC(FRDWCC),
-		inAnyCyclicPathOf(FRDWCC, SCC), assertz(fcdscc(SCC))),
-		_EntitiesInCycle), fail.
-
+findall(FRDWCC, (frdwcc(FRDWCC), isCyclic(FRDWCC), \+ inSCC(FRDWCC), inAnyCyclicPathOf(FRDWCC, SCC), assertz(fcdscc(SCC))),_EntitiesInCycle), fail.
+%
 % For the entities U that are not cyclic, assert scc([U]).
 findSCCsInFCD:-
-	findall(FRDWCC, (frdwcc(FRDWCC), \+isCyclic(FRDWCC), \+inSCC(FRDWCC), assertz(fcdscc([FRDWCC]))), _).
+    findall(FRDWCC, (frdwcc(FRDWCC), \+isCyclic(FRDWCC), \+inSCC(FRDWCC), assertz(fcdscc([FRDWCC]))), _).
 
 
 flattenFCDSCC([], CDC, CDC).
@@ -2579,8 +2604,19 @@ flattenFCDSCC([FRDWCC|RestFRDWCC], CurrentCDC, FinalCDC):-
     append(FRDWCC, CurrentCDC, NewCDC),
     flattenFCDSCC(RestFRDWCC, NewCDC, FinalCDC).
 
-findCDCs:-
-    findall(FCDSCC, (fcdscc(FCDSCC), flatten(FCDSCC,CDC), assertz(cdc(CDC))), _).
+findCDCs :-
+    findall(_, (fcdscc(SCC), flatten(SCC, CDC), assertz(cdc(CDC))), _).
+%mergeOverlappingCDCs.  % safety net
+
+%mergeOverlappingCDCs :-
+%    cdc(CDC1), cdc(CDC2), CDC1 \= CDC2,
+%    member(U, CDC1), member(U, CDC2), !,
+%    retract(cdc(CDC1)), retract(cdc(CDC2)),
+%    list_to_set(CDC1, S1), list_to_set(CDC2, S2),
+%    union(S1, S2, Merged),
+%    assertz(cdc(Merged)),
+%    mergeOverlappingCDCs.
+
 
 % check if the SCC of F=V has been derived at a previous step.
 inCDC(U, CDC):-
@@ -2592,43 +2628,121 @@ findEdgesInContractedGraph:-
     % The vertices of these new edges are marked with the CDCs of the dependency graph.
     findall((U1,U2), (idependency(U1,U2), inCDC(U1,CDC1), inCDC(U2,CDC2), \+ CDC1=CDC2, \+cdedge(CDC1, CDC2), assertz(cdedge(CDC1, CDC2))), _).
 
+% Check if there is an f-dependency cycle among nodes within CDC.
+% We do a DFS on fdependency edges, staying within CDC nodes.
+fCycleInCDC(CDC) :-
+    member(Start, CDC),
+    fCycleFrom(Start, Start, CDC, [Start]), !.
+
+% We've found a path back to Start — cycle exists.
+fCycleFrom(Start, Current, _CDC, _Visited) :-
+    fdependency(Current, Start).
+
+% Traverse to an unvisited CDC neighbor.
+fCycleFrom(Start, Current, CDC, Visited) :-
+    fdependency(Current, Next),
+    member(Next, CDC),
+    \+ member(Next, Visited),
+    fCycleFrom(Start, Next, CDC, [Next|Visited]).
+
+
 
 iEdgeInCDC(CDC):-
     member(U1, CDC), 
     member(U2, CDC),        
     idependency(U1,U2), !.
 
+iEdgeOrfCycleInCDC(CDC):-
+    iEdgeInCDC(CDC), !.
+
+iEdgeOrfCycleInCDC(CDC):-
+    fCycleInCDC(CDC).
+
 assertCyclic:-
 	findall(CDC,
 		(cdc(CDC),
-                iEdgeInCDC(CDC),
+                iEdgeOrfCycleInCDC(CDC),
 		assertCyclic(CDC)),
 		_).
+
+
 
 assertCyclic([]).
 assertCyclic([F=V|Rest]):-
 	findall(F=V, (simpleFluent(F=V), assertz(cyclic(F=V))), _), 
 	assertCyclic(Rest).
 
-getProcessingOrder([], _Visited, []).
-getProcessingOrder([U|RestU], Visited, CDCSorted):-
+% Entry point (wraps with empty InProgress)
+getProcessingOrder(Nodes, Visited, Sorted) :-
+    getProcessingOrder(Nodes, Visited, [], Sorted).
+
+% Base case
+getProcessingOrder([], _Visited, _InProgress, []).
+
+% Already visited: skip
+getProcessingOrder([U|Rest], Visited, InProgress, Sorted) :-
     member(U, Visited), !,
-    getProcessingOrder(RestU, Visited, CDCSorted).
-getProcessingOrder([U|RestU], Visited, CDCSorted):-
-    % \+ member(U, Visited),
-    fdependency(U,V),
+    getProcessingOrder(Rest, Visited, InProgress, Sorted).
+
+% Dependency satisfied: schedule U
+getProcessingOrder([U|Rest], Visited, InProgress, Sorted) :-
+    fdependency(U, V),
     member(V, Visited), !,
-    getProcessingOrder(RestU, [U|Visited], CDCSortedPrefix),
-    append(CDCSortedPrefix, [U], CDCSorted).
-getProcessingOrder([U|RestU], Visited, CDCSorted):-
-    % \+ member(U, Visited),
-    fdependency(U,V), !,
-    % \+ member(V, Visited), !,
-    getProcessingOrder([V,U|RestU], Visited, CDCSorted).
-getProcessingOrder([U|RestU], Visited, CDCSorted):-
+    getProcessingOrder(Rest, [U|Visited], InProgress, Prefix),
+    append(Prefix, [U], Sorted).
+
+% CYCLE DETECTED: V is in-progress, so U->V->...->U is a cycle.
+% Schedule U anyway (break the cycle).
+getProcessingOrder([U|Rest], Visited, InProgress, Sorted) :-
+    fdependency(U, V),
+    member(V, InProgress), !,
+    getProcessingOrder(Rest, [U|Visited], InProgress, Prefix),
+    append(Prefix, [U], Sorted).
+
+% Dependency unsatisfied: resolve V first, mark U as in-progress
+getProcessingOrder([U|Rest], Visited, InProgress, Sorted) :-
+    fdependency(U, V), !,
+    getProcessingOrder([V,U|Rest], Visited, [U|InProgress], Sorted).
+
+% No dependency: schedule freely
+getProcessingOrder([U|Rest], Visited, InProgress, Sorted) :-
     \+ fdependency(U, _), !,
-    getProcessingOrder(RestU, [U|Visited], CDCSortedPrefix),
-    append(CDCSortedPrefix, [U], CDCSorted).
+    getProcessingOrder(Rest, [U|Visited], InProgress, Prefix),
+    append(Prefix, [U], Sorted).
+
+
+/*
+getProcessingOrder(Units, Visited0, Sorted) :-
+    process_units(Units, Visited0, _Visited, [], Sorted).
+
+process_units([], Visited, Visited, _Active, []).
+
+process_units([U|Us], Visited0, Visited, Active, Sorted) :-
+    visit_unit(U, Visited0, Visited1, Active, UOrder),
+    process_units(Us, Visited1, Visited, Active, RestOrder),
+    append(UOrder, RestOrder, Sorted).
+
+% Already completely processed.
+visit_unit(U, Visited, Visited, _Active, []) :-
+    memberchk(U, Visited), !.
+
+% Back edge: U is part of the current dependency cycle.
+visit_unit(U, Visited, Visited, Active, []) :-
+    memberchk(U, Active), !.
+
+% Visit every dependency, then complete U.
+visit_unit(U, Visited0, [U|Visited1], Active, Sorted) :-
+    findall(V, fdependency(U, V), Dependencies),
+    process_units(
+        Dependencies,
+        Visited0,
+        Visited1,
+        [U|Active],
+        DependencyOrder
+    ),
+    append(DependencyOrder, [U], Sorted).
+
+*/
 
 assertCDCsInList([]).
 assertCDCsInList([CDC|RestCDCs]):-
@@ -2656,6 +2770,13 @@ entityCachingLevel(Entity, Level):-
 
 cdcOfEntity(Entity, CDC):-
 	cdc(CDC), member(Entity, CDC).
+
+entityCachingLevelComponent(Entity, Level):-
+    componentOfEntity(Entity, C),
+    componentLevel(C, Level).
+
+componentOfEntity(Entity, C):-
+	component(C), member(Entity, C).
 
 % State that the predicated declared with the dynamicDomain/1 are dynamic predicates at the top of the compiled file.
 deriveDynamicEntities:-
@@ -2869,8 +2990,8 @@ writeAllDependencies(EventsFlag):-
 			 % if <EventsFlag> is withoutEvents, then do not write edges stemming from the first level of the hierarchy.
 			 (EventsFlag=withoutEvents -> outputEntity(DependsOn) ; EventsFlag=withEvents), 
 			 % Fetch the hierarchy level of each entity and make sure they are different, i.e., the entities are not in a cycle.
-			 entityCachingLevel(DependsOn, LevelSource),
-			 entityCachingLevel(Entity, LevelTarget),
+			 entityCachingLevelComponent(DependsOn, LevelSource),
+			 entityCachingLevelComponent(Entity, LevelTarget),
 			 \+LevelSource=LevelTarget,
 			 write("\t"), write(LevelSource), write(":\""),
 			 writeEntityUnderscores(DependsOn),
@@ -2885,11 +3006,11 @@ writeCDCLevelByLevel(withoutEvents):-
 	!, writeCDCLevelByLevel(1).
 
 writeCDCLevelByLevel(Level):-
-	findall(CDC, (cdc(CDC), cdcLevel(CDC,Level)), CDCs),
+	findall(CDC, (component(CDC), componentLevel(CDC,Level)), CDCs),
 	CDCs=[], !.
 
 writeCDCLevelByLevel(Level):-
-	findall([CDC, Color], (cdc(CDC), cdcLevel(CDC,Level),
+	findall([CDC, Color], (component(CDC), componentLevel(CDC,Level),
 			       (length(CDC, 1), Color=black ; length(CDC, Len), Len>1, getNextColor(Color))),
 				CDCAndColors),
 	write("\t"), write(Level), write(" [shape=none label=<<table border=\"0\" cellspacing=\"0\">\n"),
