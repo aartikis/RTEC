@@ -189,6 +189,7 @@ eventRecognition(QueryTime, WM) :-
 	findall((Index,F=V,SPoints), (startingPoints(Index,F=V,SPoints),retract(startingPoints(Index,F=V,SPoints))), _),
 	% DEADLINES #1 CHANGE
 	findall((F=V,Duration), (fi(F=V,_,Duration), deadlines1(F=V,Duration,InitTime)), _),
+        findall((F=V,Duration), (fi(F=V,_,Duration), InitTime=0, initiatedAt(F=V, -1, -1, 0), index(F=V,Index), assertz(evTList(Index, attempt(F=V), [Duration]))), _),
 	% the order in which entities are processed makes a difference
 	% start from lower-level entities and then move to higher-level entities
 	% in this way the higher-level entities will use the CACHED lower-level entities
@@ -216,7 +217,7 @@ processEntity(Index, OE, InitTime, QueryTime) :-
 		assertCyclic(Index, OE)
 		;
 		% compute the time-points of output entities/events
-		event(OE), 
+		event(OE), outputEntity(OE), 
 		processEvent(Index, OE)
 	), !.
 

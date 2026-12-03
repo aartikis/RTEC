@@ -21,7 +21,7 @@ brokenOnce: shall we enforce early that T2>T1?
 
 % these predicates are defined in this file
 % and may also be defined in an event description
-:- multifile initiatedAt/4, fi/3, p/1.
+:- multifile initiatedAt/4, fi/3, ft/2, p/1.
 
 :- dynamic inertiaCheck/1.
 
@@ -35,6 +35,11 @@ initiatedAt(F=NewV, T1, T, T2) :-
 	\+ inertiaCheck(F=V),
 	% initiatedAt incarnation for deadline fluents:
         dInitiatedAt(F=V, Duration, T1, T, T2).	
+
+terminatedAt(F=V, T1, T, T2) :-
+        ft(F=V, Duration), 
+        \+ inertiaCheck(F=V),
+        dInitiatedAt(F=V, Duration, T1, T, T2).
 
 %%% dInitiatedAt(+(F=V), +Duration, +T1, -T, +T2) %%%	
         

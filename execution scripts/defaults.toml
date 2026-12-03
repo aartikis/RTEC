@@ -188,3 +188,26 @@ dependency_graph_directory = '../examples/ctm/resources/graphs'
 include_input = false
 definition_optimisation = false
 
+[argumentation]
+# Execution Parameters
+window_size = 50
+step = 50
+start_time = 0
+end_time = 50
+clock_tick = 1
+# Input Specification Parameters
+input_mode = "csv"
+input_providers = ['../examples/argumentation/dataset/csv/test.csv']
+stream_rate = 5
+# Knowledge Base
+event_description = '../examples/argumentation/resources/patterns/rules-role-specific.prolog'
+background_knowledge = ['../examples/argumentation/dataset/auxiliary/background_knowledge.prolog']
+# Output Specification Parameters
+output_mode = "file"
+results_directory = "../examples/argumentation/results"
+# Compiler Parameters
+dependency_graph_flag = true
+dependency_graph_directory = '../examples/argumentation/resources/graphs'
+include_input = false
+definition_optimisation = false
+
