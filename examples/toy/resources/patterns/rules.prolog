@@ -13,6 +13,8 @@ holdsFor(happy(X)=true, I) :-
     holdsFor(location(X)=pub, I2),
     union_all([I1,I2], I).
 
+ft(rich(_)=true, 10).
+
 % The elements of these domains are derived from the ground arguments of input entitites
 %dynamicDomain(person(_)).
 
