@@ -1,0 +1,15 @@
++3+3+3+2+2+1
+
+Recognition Time average (ms)		: 2.3333333333333335
+Recognition Time standard deviation (ms): 0.7453559924999298
+Recognition Time worst (ms)		: 3
+
+Input Entities average			: 1.6666666666666667
+Input Entities standard deviation	: 1.1055415967851334
+
+Output Entities (average number of fluent-value pairs)	: 23.166666666666668
+Output Entities (standard deviation)	  		: 3.7155828016013257
+Output Entities (average number of intervals)	: 23.666666666666668
+Output Entities (standard deviation)	  	: 4.14996653266291
+Output Entities (average number of timepoints)	: 175.16666666666666
+Output Entities (standard deviation)	 	: 5.42883249163411
