@@ -188,8 +188,8 @@ eventRecognition(QueryTime, WM) :-
 	% CYCLES & DEADLINES CHANGE
 	findall((Index,F=V,SPoints), (startingPoints(Index,F=V,SPoints),retract(startingPoints(Index,F=V,SPoints))), _),
 	% DEADLINES #1 CHANGE
-	findall((F=V,Duration), (fi(F=V,_,Duration), deadlines1(F=V,Duration,InitTime)), _),
-        findall((F=V,Duration), (fi(F=V,_,Duration), InitTime=0, initiatedAt(F=V, -1, -1, 0), index(F=V,Index), assertz(evTList(Index, attempt(F=V), [Duration]))), _),
+	findall((F=V,Duration), ((fi(F=V,_,Duration); ft(F=V,Duration)), deadlines1(F=V,Duration,InitTime)), _),
+        findall((F=V,Duration), ((fi(F=V,_,Duration); ft(F=V,Duration)), InitTime=0, initiatedAt(F=V, -1, -1, 0), index(F=V,Index), assertz(evTList(Index, attempt(F=V), [Duration]))), _),
 	% the order in which entities are processed makes a difference
 	% start from lower-level entities and then move to higher-level entities
 	% in this way the higher-level entities will use the CACHED lower-level entities
@@ -199,7 +199,7 @@ eventRecognition(QueryTime, WM) :-
 	% by combining cachingOrder/1, indexOf/2 and grounding/1
 	findall(OE, (cachingOrder2(Index,OE), processEntity(Index,OE,InitTime,QueryTime)), _),
 	% DEADLINES #2 CHANGE
-	findall((F=V,Duration), (fi(F=V,_,Duration), deadlines2(F=V,Duration,InitTime)), _),
+	findall((F=V,Duration), ((fi(F=V,_,Duration); ft(F=V, Duration)), deadlines2(F=V,Duration,InitTime)), _),
 	retract(queryTime(QueryTime)),
 	retract(initTime(InitTime)).
 

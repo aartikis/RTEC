@@ -76,6 +76,8 @@ esac
 set_prolog_command
 $prolog_command 
 
-[ $input_mode == "fifo" ] && delete_fifos
+if [ $input_mode == "fifo" ]; 
+    then delete_fifos; 
+fi
 
 #sleep 5000
