@@ -1,351 +1,384 @@
 :- dynamic person/1.
 
-initiatedAt(status(_1872)=null, _1882, -1, _1890) :-
-     _1882=< -1,
-     -1<_1890.
-
-initiatedAt(status(_1882)=proposed, _1928, _1852, _1934) :-
-     happensAtIE(propose(_1886,_1882),_1852),_1928=<_1852,_1852<_1934,
-     holdsAtCyclic(_1882,status(_1882)=null,_1852).
-
-initiatedAt(status(_1882)=voting, _1928, _1852, _1934) :-
-     happensAtIE(second(_1886,_1882),_1852),_1928=<_1852,_1852<_1934,
-     holdsAtCyclic(_1882,status(_1882)=proposed,_1852).
-
-initiatedAt(status(_1882)=voted, _1940, _1852, _1946) :-
-     happensAtIE(close_ballot(_1886,_1882),_1852),_1940=<_1852,_1852<_1946,
-     role_of(_1886,chair),
-     holdsAtCyclic(_1882,status(_1882)=voting,_1852).
-
-initiatedAt(status(_1882)=null, _1942, _1852, _1948) :-
-     happensAtIE(declare(_1886,_1882,_1890),_1852),_1942=<_1852,_1852<_1948,
-     role_of(_1886,chair),
-     holdsAtCyclic(_1882,status(_1882)=voted,_1852).
-
-initiatedAt(voted(_1882,_1884)=_1858, _1926, _1852, _1932) :-
-     happensAtIE(vote(_1882,_1884,_1858),_1852),_1926=<_1852,_1852<_1932,
-     holdsAtProcessedSimpleFluent(_1884,status(_1884)=voting,_1852).
-
-initiatedAt(voted(_1882,_1884)=null, _1910, _1852, _1916) :-
-     happensAtProcessedSimpleFluent(_1884,start(status(_1884)=null),_1852),
-     _1910=<_1852,
-     _1852<_1916.
-
-initiatedAt(outcome(_1882)=_1858, _1936, _1852, _1942) :-
-     happensAtIE(declare(_1886,_1882,_1858),_1852),_1936=<_1852,_1852<_1942,
-     holdsAtProcessedSimpleFluent(_1882,status(_1882)=voted,_1852),
-     role_of(_1886,chair).
-
-initiatedAt(auxPerCloseBallot(_1882)=true, _1908, _1852, _1914) :-
-     happensAtProcessedSimpleFluent(_1882,start(status(_1882)=voting),_1852),
-     _1908=<_1852,
-     _1852<_1914.
-
-initiatedAt(auxPerCloseBallot(_1882)=false, _1908, _1852, _1914) :-
-     happensAtProcessedSimpleFluent(_1882,start(status(_1882)=proposed),_1852),
-     _1908=<_1852,
-     _1852<_1914.
-
-initiatedAt(per(close_ballot(_1886,_1888))=true, _1936, _1852, _1942) :-
-     happensAtProcessedSimpleFluent(_1888,end(auxPerCloseBallot(_1888)=true),_1852),_1936=<_1852,_1852<_1942,
-     holdsAtProcessedSimpleFluent(_1888,status(_1888)=voting,_1852).
-
-initiatedAt(per(close_ballot(_1886,_1888))=false, _1914, _1852, _1920) :-
-     happensAtProcessedSimpleFluent(_1888,start(status(_1888)=voted),_1852),
-     _1914=<_1852,
-     _1852<_1920.
-
-initiatedAt(obl(declare(_1886,_1888,carried))=true, _1908, _1852, _1914) :-
-     happensAtProcessed(_1888,auxMotionOutcomeEvent(_1888,carried),_1852),
-     _1908=<_1852,
-     _1852<_1914.
-
-initiatedAt(obl(declare(_1886,_1888,carried))=false, _1916, _1852, _1922) :-
-     happensAtProcessedSimpleFluent(_1888,start(status(_1888)=null),_1852),
-     _1916=<_1852,
-     _1852<_1922.
+initiatedAt(status(_102)=null, _112, -1, _120) :-
+     _112=< -1,
+     -1<_120.
+
+initiatedAt(status(_112)=proposed, _158, _82, _164) :-
+     happensAtIE(propose(_116,_112),_82),_158=<_82,_82<_164,
+     holdsAtCyclic(_112,status(_112)=null,_82).
+
+initiatedAt(status(_112)=proposed, _158, _82, _164) :-
+     happensAtIE(propose(_116,_112),_82),_158=<_82,_82<_164,
+     holdsAtCyclic(_112,status(_112)=null,_82).
+
+initiatedAt(status(_112)=voting, _158, _82, _164) :-
+     happensAtIE(second(_116,_112),_82),_158=<_82,_82<_164,
+     holdsAtCyclic(_112,status(_112)=proposed,_82).
+
+initiatedAt(status(_112)=voted, _170, _82, _176) :-
+     happensAtIE(close_ballot(_116,_112),_82),_170=<_82,_82<_176,
+     role_of(_116,chair),
+     holdsAtCyclic(_112,status(_112)=voting,_82).
+
+initiatedAt(status(_112)=voted, _170, _82, _176) :-
+     happensAtIE(close_ballot(_116,_112),_82),_170=<_82,_82<_176,
+     role_of(_116,chair),
+     holdsAtCyclic(_112,status(_112)=voting,_82).
+
+initiatedAt(status(_112)=null, _172, _82, _178) :-
+     happensAtIE(declare(_116,_112,_120),_82),_172=<_82,_82<_178,
+     role_of(_116,chair),
+     holdsAtCyclic(_112,status(_112)=voted,_82).
+
+initiatedAt(status(_112)=null, _172, _82, _178) :-
+     happensAtIE(declare(_116,_112,_120),_82),_172=<_82,_82<_178,
+     role_of(_116,chair),
+     holdsAtCyclic(_112,status(_112)=voted,_82).
+
+initiatedAt(voted(_112,_114)=_88, _156, _82, _162) :-
+     happensAtIE(vote(_112,_114,_88),_82),_156=<_82,_82<_162,
+     holdsAtProcessedSimpleFluent(_114,status(_114)=voting,_82).
+
+initiatedAt(voted(_112,_114)=null, _140, _82, _146) :-
+     happensAtProcessedSimpleFluent(_114,start(status(_114)=null),_82),
+     _140=<_82,
+     _82<_146.
+
+initiatedAt(outcome(_112)=_88, _166, _82, _172) :-
+     happensAtIE(declare(_116,_112,_88),_82),_166=<_82,_82<_172,
+     holdsAtProcessedSimpleFluent(_112,status(_112)=voted,_82),
+     role_of(_116,chair).
+
+initiatedAt(auxPerCloseBallot(_112)=true, _138, _82, _144) :-
+     happensAtProcessedSimpleFluent(_112,start(status(_112)=voting),_82),
+     _138=<_82,
+     _82<_144.
+
+initiatedAt(auxPerCloseBallot(_112)=false, _138, _82, _144) :-
+     happensAtProcessedSimpleFluent(_112,start(status(_112)=proposed),_82),
+     _138=<_82,
+     _82<_144.
+
+initiatedAt(per(close_ballot(_116,_118))=true, _166, _82, _172) :-
+     happensAtProcessedSimpleFluent(_118,end(auxPerCloseBallot(_118)=true),_82),_166=<_82,_82<_172,
+     holdsAtProcessedSimpleFluent(_118,status(_118)=voting,_82).
+
+initiatedAt(per(close_ballot(_116,_118))=false, _144, _82, _150) :-
+     happensAtProcessedSimpleFluent(_118,start(status(_118)=voted),_82),
+     _144=<_82,
+     _82<_150.
+
+initiatedAt(obl(declare(_116,_118,carried))=true, _138, _82, _144) :-
+     happensAtProcessed(_118,auxMotionOutcomeEvent(_118,carried),_82),
+     _138=<_82,
+     _82<_144.
+
+initiatedAt(obl(declare(_116,_118,carried))=false, _146, _82, _152) :-
+     happensAtProcessedSimpleFluent(_118,start(status(_118)=null),_82),
+     _146=<_82,
+     _82<_152.
+
+initiatedAt(sanctioned(_112)=true, _162, _82, _168) :-
+     happensAtIE(close_ballot(_112,_118),_82),_162=<_82,_82<_168,
+     \+holdsAtProcessedSimpleFluent(_112,per(close_ballot(_112,_118))=true,_82).
+
+initiatedAt(sanctioned(_112)=true, _192, _82, _198) :-
+     happensAtProcessedSimpleFluent(_126,end(status(_126)=voted),_82),_192=<_82,_82<_198,
+     \+happensAtIE(declare(_112,_126,carried),_82),
+     holdsAtProcessedSimpleFluent(_112,obl(declare(_112,_126,carried))=true,_82).
 
-initiatedAt(sanctioned(_1882)=true, _1932, _1852, _1938) :-
-     happensAtIE(close_ballot(_1882,_1888),_1852),_1932=<_1852,_1852<_1938,
-     \+holdsAtProcessedSimpleFluent(_1882,per(close_ballot(_1882,_1888))=true,_1852).
+initiatedAt(sanctioned(_112)=true, _196, _82, _202) :-
+     happensAtProcessedSimpleFluent(_126,end(status(_126)=voted),_82),_196=<_82,_82<_202,
+     \+happensAtIE(declare(_112,_126,not_carried),_82),
+     \+holdsAtProcessedSimpleFluent(_112,obl(declare(_112,_126,carried))=true,_82).
 
-initiatedAt(sanctioned(_1882)=true, _1962, _1852, _1968) :-
-     happensAtProcessedSimpleFluent(_1896,end(status(_1896)=voted),_1852),_1962=<_1852,_1852<_1968,
-     \+happensAtIE(declare(_1882,_1896,carried),_1852),
-     holdsAtProcessedSimpleFluent(_1882,obl(declare(_1882,_1896,carried))=true,_1852).
+terminatedAt(outcome(_112)=_88, _138, _82, _144) :-
+     happensAtProcessedSimpleFluent(_112,start(status(_112)=proposed),_82),
+     _138=<_82,
+     _82<_144.
 
-initiatedAt(sanctioned(_1882)=true, _1966, _1852, _1972) :-
-     happensAtProcessedSimpleFluent(_1896,end(status(_1896)=voted),_1852),_1966=<_1852,_1852<_1972,
-     \+happensAtIE(declare(_1882,_1896,not_carried),_1852),
-     \+holdsAtProcessedSimpleFluent(_1882,obl(declare(_1882,_1896,carried))=true,_1852).
+holdsForSDFluent(pow(propose(_116,_118))=true,_82) :-
+     holdsForProcessedSimpleFluent(_118,status(_118)=null,_82).
 
-terminatedAt(outcome(_1882)=_1858, _1908, _1852, _1914) :-
-     happensAtProcessedSimpleFluent(_1882,start(status(_1882)=proposed),_1852),
-     _1908=<_1852,
-     _1852<_1914.
+holdsForSDFluent(pow(second(_116,_118))=true,_82) :-
+     holdsForProcessedSimpleFluent(_118,status(_118)=proposed,_82).
 
-holdsForSDFluent(pow(propose(_1886,_1888))=true,_1852) :-
-     holdsForProcessedSimpleFluent(_1888,status(_1888)=null,_1852).
+holdsForSDFluent(pow(vote(_116,_118))=true,_82) :-
+     holdsForProcessedSimpleFluent(_118,status(_118)=voting,_82).
 
-holdsForSDFluent(pow(second(_1886,_1888))=true,_1852) :-
-     holdsForProcessedSimpleFluent(_1888,status(_1888)=proposed,_1852).
+holdsForSDFluent(pow(close_ballot(_116,_118))=true,_82) :-
+     holdsForProcessedSimpleFluent(_118,status(_118)=voting,_82).
 
-holdsForSDFluent(pow(vote(_1886,_1888))=true,_1852) :-
-     holdsForProcessedSimpleFluent(_1888,status(_1888)=voting,_1852).
+holdsForSDFluent(pow(declare(_116,_118))=true,_82) :-
+     holdsForProcessedSimpleFluent(_118,status(_118)=voted,_82).
 
-holdsForSDFluent(pow(close_ballot(_1886,_1888))=true,_1852) :-
-     holdsForProcessedSimpleFluent(_1888,status(_1888)=voting,_1852).
+happensAtEv(auxMotionOutcomeEvent(_100,carried),_82) :-
+     happensAtProcessedSimpleFluent(_100,start(status(_100)=voted),_82),
+     findall(_138,holdsAtProcessedSimpleFluent(_138,voted(_138,_100)=aye,_82),_148),
+     length(_148,_154),
+     findall(_138,holdsAtProcessedSimpleFluent(_138,voted(_138,_100)=nay,_82),_180),
+     length(_180,_186),
+     _154>=_186.
 
-holdsForSDFluent(pow(declare(_1886,_1888))=true,_1852) :-
-     holdsForProcessedSimpleFluent(_1888,status(_1888)=voted,_1852).
+fi(status(_116)=proposed,status(_116)=null,10):-
+     grounding(status(_116)=proposed),
+     grounding(status(_116)=null).
 
-happensAtEv(auxMotionOutcomeEvent(_1870,carried),_1852) :-
-     happensAtProcessedSimpleFluent(_1870,start(status(_1870)=voted),_1852),
-     findall(_1908,holdsAtProcessedSimpleFluent(_1908,voted(_1908,_1870)=aye,_1852),_1918),
-     length(_1918,_1924),
-     findall(_1908,holdsAtProcessedSimpleFluent(_1908,voted(_1908,_1870)=nay,_1852),_1950),
-     length(_1950,_1956),
-     _1924>=_1956.
+fi(status(_116)=voting,status(_116)=voted,10):-
+     grounding(status(_116)=voting),
+     grounding(status(_116)=voted).
 
-fi(status(_1886)=proposed,status(_1886)=null,10):-
-     grounding(status(_1886)=proposed),
-     grounding(status(_1886)=null).
+fi(status(_116)=voted,status(_116)=null,10):-
+     grounding(status(_116)=voted),
+     grounding(status(_116)=null).
 
-fi(status(_1886)=voting,status(_1886)=voted,10):-
-     grounding(status(_1886)=voting),
-     grounding(status(_1886)=voted).
+fi(auxPerCloseBallot(_116)=true,auxPerCloseBallot(_116)=false,8):-
+     grounding(auxPerCloseBallot(_116)=true),
+     grounding(auxPerCloseBallot(_116)=false).
 
-fi(status(_1886)=voted,status(_1886)=null,10):-
-     grounding(status(_1886)=voted),
-     grounding(status(_1886)=null).
-
-fi(auxPerCloseBallot(_1886)=true,auxPerCloseBallot(_1886)=false,8):-
-     grounding(auxPerCloseBallot(_1886)=true),
-     grounding(auxPerCloseBallot(_1886)=false).
-
-fi(sanctioned(_1886)=true,sanctioned(_1886)=false,4):-
-     grounding(sanctioned(_1886)=true),
-     grounding(sanctioned(_1886)=false).
-
-grounding(propose(_2190,_2192)) :- 
-     person(_2190),motion(_2192).
-
-grounding(second(_2190,_2192)) :- 
-     person(_2190),motion(_2192).
-
-grounding(vote(_2190,_2192,_2194)) :- 
-     person(_2190),motion(_2192).
-
-grounding(close_ballot(_2190,_2192)) :- 
-     person(_2190),motion(_2192).
-
-grounding(declare(_2190,_2192,_2194)) :- 
-     person(_2190),motion(_2192).
-
-grounding(status(_2196)=null) :- 
-     queryMotion(_2196).
-
-grounding(status(_2196)=proposed) :- 
-     queryMotion(_2196).
-
-grounding(status(_2196)=voting) :- 
-     queryMotion(_2196).
-
-grounding(status(_2196)=voted) :- 
-     queryMotion(_2196).
-
-grounding(voted(_2196,_2198)=aye) :- 
-     person(_2196),role_of(_2196,voter),queryMotion(_2198).
-
-grounding(voted(_2196,_2198)=nay) :- 
-     person(_2196),role_of(_2196,voter),queryMotion(_2198).
-
-grounding(auxMotionOutcomeEvent(_2190,_2192)) :- 
-     queryMotion(_2190).
-
-grounding(outcome(_2196)=carried) :- 
-     queryMotion(_2196).
-
-grounding(outcome(_2196)=not_carried) :- 
-     queryMotion(_2196).
-
-grounding(auxPerCloseBallot(_2196)=true) :- 
-     queryMotion(_2196).
-
-grounding(per(close_ballot(_2200,_2202))=true) :- 
-     person(_2200),role_of(_2200,chair),queryMotion(_2202).
-
-grounding(obl(declare(_2200,_2202,carried))=true) :- 
-     person(_2200),role_of(_2200,chair),queryMotion(_2202).
-
-grounding(sanctioned(_2196)=true) :- 
-     person(_2196),role_of(_2196,chair).
-
-grounding(auxPerCloseBallot(_2196)=false) :- 
-     queryMotion(_2196).
-
-grounding(per(close_ballot(_2200,_2202))=false) :- 
-     person(_2200),role_of(_2200,chair),queryMotion(_2202).
-
-grounding(obl(declare(_2200,_2202,carried))=false) :- 
-     person(_2200),role_of(_2200,chair),queryMotion(_2202).
-
-grounding(sanctioned(_2196)=false) :- 
-     person(_2196),role_of(_2196,chair).
-
-inputEntity(propose(_1912,_1914)).
-inputEntity(second(_1912,_1914)).
-inputEntity(close_ballot(_1912,_1914)).
-inputEntity(declare(_1912,_1914,_1916)).
-inputEntity(vote(_1912,_1914,_1916)).
-
-outputEntity(status(_2010)=proposed).
-outputEntity(status(_2010)=voting).
-outputEntity(status(_2010)=voted).
-outputEntity(status(_2010)=null).
-outputEntity(voted(_2010,_2012)=aye).
-outputEntity(voted(_2010,_2012)=nay).
-outputEntity(voted(_2010,_2012)=null).
-outputEntity(outcome(_2010)=carried).
-outputEntity(outcome(_2010)=not_carried).
-outputEntity(auxPerCloseBallot(_2010)=true).
-outputEntity(auxPerCloseBallot(_2010)=false).
-outputEntity(per(close_ballot(_2014,_2016))=true).
-outputEntity(per(close_ballot(_2014,_2016))=false).
-outputEntity(obl(declare(_2014,_2016,_2018))=true).
-outputEntity(obl(declare(_2014,_2016,_2018))=false).
-outputEntity(sanctioned(_2010)=true).
-outputEntity(sanctioned(_2010)=false).
-outputEntity(pow(propose(_2014,_2016))=true).
-outputEntity(pow(second(_2014,_2016))=true).
-outputEntity(pow(vote(_2014,_2016))=true).
-outputEntity(pow(close_ballot(_2014,_2016))=true).
-outputEntity(pow(declare(_2014,_2016))=true).
-outputEntity(auxMotionOutcomeEvent(_2004,_2006)).
-
-event(auxMotionOutcomeEvent(_2204,_2206)).
-event(propose(_2204,_2206)).
-event(second(_2204,_2206)).
-event(close_ballot(_2204,_2206)).
-event(declare(_2204,_2206,_2208)).
-event(vote(_2204,_2206,_2208)).
-
-simpleFluent(status(_2308)=proposed).
-simpleFluent(status(_2308)=voting).
-simpleFluent(status(_2308)=voted).
-simpleFluent(status(_2308)=null).
-simpleFluent(voted(_2308,_2310)=aye).
-simpleFluent(voted(_2308,_2310)=nay).
-simpleFluent(voted(_2308,_2310)=null).
-simpleFluent(outcome(_2308)=carried).
-simpleFluent(outcome(_2308)=not_carried).
-simpleFluent(auxPerCloseBallot(_2308)=true).
-simpleFluent(auxPerCloseBallot(_2308)=false).
-simpleFluent(per(close_ballot(_2312,_2314))=true).
-simpleFluent(per(close_ballot(_2312,_2314))=false).
-simpleFluent(obl(declare(_2312,_2314,_2316))=true).
-simpleFluent(obl(declare(_2312,_2314,_2316))=false).
-simpleFluent(sanctioned(_2308)=true).
-simpleFluent(sanctioned(_2308)=false).
-
-sDFluent(pow(propose(_2476,_2478))=true).
-sDFluent(pow(second(_2476,_2478))=true).
-sDFluent(pow(vote(_2476,_2478))=true).
-sDFluent(pow(close_ballot(_2476,_2478))=true).
-sDFluent(pow(declare(_2476,_2478))=true).
-
-index(auxMotionOutcomeEvent(_2504,_2564),_2504).
-index(propose(_2504,_2564),_2504).
-index(second(_2504,_2564),_2504).
-index(close_ballot(_2504,_2564),_2504).
-index(declare(_2504,_2564,_2566),_2504).
-index(vote(_2504,_2564,_2566),_2504).
-index(status(_2504)=proposed,_2504).
-index(status(_2504)=voting,_2504).
-index(status(_2504)=voted,_2504).
-index(status(_2504)=null,_2504).
-index(voted(_2504,_2570)=aye,_2504).
-index(voted(_2504,_2570)=nay,_2504).
-index(voted(_2504,_2570)=null,_2504).
-index(outcome(_2504)=carried,_2504).
-index(outcome(_2504)=not_carried,_2504).
-index(auxPerCloseBallot(_2504)=true,_2504).
-index(auxPerCloseBallot(_2504)=false,_2504).
-index(per(close_ballot(_2504,_2574))=true,_2504).
-index(per(close_ballot(_2504,_2574))=false,_2504).
-index(obl(declare(_2504,_2574,_2576))=true,_2504).
-index(obl(declare(_2504,_2574,_2576))=false,_2504).
-index(sanctioned(_2504)=true,_2504).
-index(sanctioned(_2504)=false,_2504).
-index(pow(propose(_2504,_2574))=true,_2504).
-index(pow(second(_2504,_2574))=true,_2504).
-index(pow(vote(_2504,_2574))=true,_2504).
-index(pow(close_ballot(_2504,_2574))=true,_2504).
-index(pow(declare(_2504,_2574))=true,_2504).
-
-cyclic(status(_2858)=proposed).
-cyclic(status(_2858)=voting).
-cyclic(status(_2858)=voted).
-cyclic(status(_2858)=null).
-
-cachingOrder2(_2988, status(_2988)=voting) :- % level in dependency graph: 1, processing order in component: 1
-     queryMotion(_2988).
-
-cachingOrder2(_3004, status(_3004)=voted) :- % level in dependency graph: 1, processing order in component: 2
-     queryMotion(_3004).
-
-cachingOrder2(_3020, status(_3020)=proposed) :- % level in dependency graph: 1, processing order in component: 3
-     queryMotion(_3020).
-
-cachingOrder2(_3036, status(_3036)=null) :- % level in dependency graph: 1, processing order in component: 4
-     queryMotion(_3036).
-
-cachingOrder2(_3720, voted(_3720,_3722)=aye) :- % level in dependency graph: 2, processing order in component: 1
-     person(_3720),role_of(_3720,voter),queryMotion(_3722).
-
-cachingOrder2(_3696, voted(_3696,_3698)=nay) :- % level in dependency graph: 2, processing order in component: 1
-     person(_3696),role_of(_3696,voter),queryMotion(_3698).
-
-cachingOrder2(_3650, outcome(_3650)=carried) :- % level in dependency graph: 2, processing order in component: 1
-     queryMotion(_3650).
-
-cachingOrder2(_3628, outcome(_3628)=not_carried) :- % level in dependency graph: 2, processing order in component: 1
-     queryMotion(_3628).
-
-cachingOrder2(_3590, auxPerCloseBallot(_3590)=true) :- % level in dependency graph: 2, processing order in component: 1
-     queryMotion(_3590).
-
-cachingOrder2(_3590, auxPerCloseBallot(_3590)=false) :- % level in dependency graph: 2, processing order in component: 2
-     queryMotion(_3590).
-
-cachingOrder2(_3566, per(close_ballot(_3566,_3568))=false) :- % level in dependency graph: 2, processing order in component: 1
-     person(_3566),role_of(_3566,chair),queryMotion(_3568).
-
-cachingOrder2(_3536, obl(declare(_3536,_3538,_4498))=false) :- % level in dependency graph: 2, processing order in component: 1
-     person(_3536),role_of(_3536,chair),queryMotion(_3538).
-
-cachingOrder2(_4616, per(close_ballot(_4616,_4618))=true) :- % level in dependency graph: 3, processing order in component: 1
-     person(_4616),role_of(_4616,chair),queryMotion(_4618).
-
-cachingOrder2(_4588, auxMotionOutcomeEvent(_4588,_4590)) :- % level in dependency graph: 3, processing order in component: 1
-     queryMotion(_4588).
-
-cachingOrder2(_4914, obl(declare(_4914,_4916,_5056))=true) :- % level in dependency graph: 4, processing order in component: 1
-     person(_4914),role_of(_4914,chair),queryMotion(_4916).
-
-cachingOrder2(_5152, sanctioned(_5152)=true) :- % level in dependency graph: 5, processing order in component: 1
-     person(_5152),role_of(_5152,chair).
-
-cachingOrder2(_5152, sanctioned(_5152)=false) :- % level in dependency graph: 5, processing order in component: 2
-     person(_5152),role_of(_5152,chair).
-
-collectGrounds([propose(_2184,_2198), second(_2184,_2198), close_ballot(_2184,_2198), declare(_2184,_2198,_2200), vote(_2184,_2198,_2200)],person(_2184)).
-
-dgrounded(voted(_2824,_2826)=aye, person(_2824)).
-dgrounded(voted(_2768,_2770)=nay, person(_2768)).
-dgrounded(per(close_ballot(_2584,_2586))=true, person(_2584)).
-dgrounded(per(close_ballot(_2524,_2526))=false, person(_2524)).
-dgrounded(obl(declare(_2462,_2464,carried))=true, person(_2462)).
-dgrounded(obl(declare(_2400,_2402,carried))=false, person(_2400)).
-dgrounded(sanctioned(_2352)=true, person(_2352)).
-dgrounded(sanctioned(_2308)=false, person(_2308)).
+fi(sanctioned(_116)=true,sanctioned(_116)=false,4):-
+     grounding(sanctioned(_116)=true),
+     grounding(sanctioned(_116)=false).
+
+grounding(propose(_448,_450)) :- 
+     person(_448),motion(_450).
+
+grounding(second(_448,_450)) :- 
+     person(_448),motion(_450).
+
+grounding(vote(_448,_450,_452)) :- 
+     person(_448),motion(_450).
+
+grounding(close_ballot(_448,_450)) :- 
+     person(_448),motion(_450).
+
+grounding(declare(_448,_450,_452)) :- 
+     person(_448),motion(_450).
+
+grounding(status(_454)=null) :- 
+     queryMotion(_454).
+
+grounding(status(_454)=proposed) :- 
+     queryMotion(_454).
+
+grounding(status(_454)=voting) :- 
+     queryMotion(_454).
+
+grounding(status(_454)=voted) :- 
+     queryMotion(_454).
+
+grounding(voted(_454,_456)=aye) :- 
+     person(_454),role_of(_454,voter),queryMotion(_456).
+
+grounding(voted(_454,_456)=nay) :- 
+     person(_454),role_of(_454,voter),queryMotion(_456).
+
+grounding(auxMotionOutcomeEvent(_448,_450)) :- 
+     queryMotion(_448).
+
+grounding(outcome(_454)=carried) :- 
+     queryMotion(_454).
+
+grounding(outcome(_454)=not_carried) :- 
+     queryMotion(_454).
+
+grounding(auxPerCloseBallot(_454)=true) :- 
+     queryMotion(_454).
+
+grounding(per(close_ballot(_458,_460))=true) :- 
+     person(_458),role_of(_458,chair),queryMotion(_460).
+
+grounding(obl(declare(_458,_460,carried))=true) :- 
+     person(_458),role_of(_458,chair),queryMotion(_460).
+
+grounding(sanctioned(_454)=true) :- 
+     person(_454),role_of(_454,chair).
+
+grounding(auxPerCloseBallot(_454)=false) :- 
+     queryMotion(_454).
+
+grounding(per(close_ballot(_458,_460))=false) :- 
+     person(_458),role_of(_458,chair),queryMotion(_460).
+
+grounding(obl(declare(_458,_460,carried))=false) :- 
+     person(_458),role_of(_458,chair),queryMotion(_460).
+
+grounding(sanctioned(_454)=false) :- 
+     person(_454),role_of(_454,chair).
+
+inputEntity(propose(_136,_138)).
+inputEntity(second(_136,_138)).
+inputEntity(close_ballot(_136,_138)).
+inputEntity(declare(_136,_138,_140)).
+inputEntity(vote(_136,_138,_140)).
+
+outputEntity(status(_228)=proposed).
+outputEntity(status(_228)=voting).
+outputEntity(status(_228)=voted).
+outputEntity(status(_228)=null).
+outputEntity(voted(_228,_230)=aye).
+outputEntity(voted(_228,_230)=nay).
+outputEntity(voted(_228,_230)=null).
+outputEntity(outcome(_228)=carried).
+outputEntity(outcome(_228)=not_carried).
+outputEntity(auxPerCloseBallot(_228)=true).
+outputEntity(auxPerCloseBallot(_228)=false).
+outputEntity(per(close_ballot(_232,_234))=true).
+outputEntity(per(close_ballot(_232,_234))=false).
+outputEntity(obl(declare(_232,_234,_236))=true).
+outputEntity(obl(declare(_232,_234,_236))=false).
+outputEntity(sanctioned(_228)=true).
+outputEntity(sanctioned(_228)=false).
+outputEntity(pow(propose(_232,_234))=true).
+outputEntity(pow(second(_232,_234))=true).
+outputEntity(pow(vote(_232,_234))=true).
+outputEntity(pow(close_ballot(_232,_234))=true).
+outputEntity(pow(declare(_232,_234))=true).
+outputEntity(auxMotionOutcomeEvent(_222,_224)).
+
+event(auxMotionOutcomeEvent(_416,_418)).
+event(propose(_416,_418)).
+event(second(_416,_418)).
+event(close_ballot(_416,_418)).
+event(declare(_416,_418,_420)).
+event(vote(_416,_418,_420)).
+
+simpleFluent(status(_514)=proposed).
+simpleFluent(status(_514)=voting).
+simpleFluent(status(_514)=voted).
+simpleFluent(status(_514)=null).
+simpleFluent(voted(_514,_516)=aye).
+simpleFluent(voted(_514,_516)=nay).
+simpleFluent(voted(_514,_516)=null).
+simpleFluent(outcome(_514)=carried).
+simpleFluent(outcome(_514)=not_carried).
+simpleFluent(auxPerCloseBallot(_514)=true).
+simpleFluent(auxPerCloseBallot(_514)=false).
+simpleFluent(per(close_ballot(_518,_520))=true).
+simpleFluent(per(close_ballot(_518,_520))=false).
+simpleFluent(obl(declare(_518,_520,_522))=true).
+simpleFluent(obl(declare(_518,_520,_522))=false).
+simpleFluent(sanctioned(_514)=true).
+simpleFluent(sanctioned(_514)=false).
+
+
+sDFluent(pow(propose(_732,_734))=true).
+sDFluent(pow(second(_732,_734))=true).
+sDFluent(pow(vote(_732,_734))=true).
+sDFluent(pow(close_ballot(_732,_734))=true).
+sDFluent(pow(declare(_732,_734))=true).
+
+index(auxMotionOutcomeEvent(_760,_814),_760).
+index(propose(_760,_814),_760).
+index(second(_760,_814),_760).
+index(close_ballot(_760,_814),_760).
+index(declare(_760,_814,_816),_760).
+index(vote(_760,_814,_816),_760).
+index(status(_760)=proposed,_760).
+index(status(_760)=voting,_760).
+index(status(_760)=voted,_760).
+index(status(_760)=null,_760).
+index(voted(_760,_820)=aye,_760).
+index(voted(_760,_820)=nay,_760).
+index(voted(_760,_820)=null,_760).
+index(outcome(_760)=carried,_760).
+index(outcome(_760)=not_carried,_760).
+index(auxPerCloseBallot(_760)=true,_760).
+index(auxPerCloseBallot(_760)=false,_760).
+index(per(close_ballot(_760,_824))=true,_760).
+index(per(close_ballot(_760,_824))=false,_760).
+index(obl(declare(_760,_824,_826))=true,_760).
+index(obl(declare(_760,_824,_826))=false,_760).
+index(sanctioned(_760)=true,_760).
+index(sanctioned(_760)=false,_760).
+index(pow(propose(_760,_824))=true,_760).
+index(pow(second(_760,_824))=true,_760).
+index(pow(vote(_760,_824))=true,_760).
+index(pow(close_ballot(_760,_824))=true,_760).
+index(pow(declare(_760,_824))=true,_760).
+
+cyclic(status(_1102)=proposed).
+cyclic(status(_1102)=proposed).
+cyclic(status(_1102)=voting).
+cyclic(status(_1102)=voted).
+cyclic(status(_1102)=voted).
+cyclic(status(_1102)=null).
+cyclic(status(_1102)=null).
+
+cachingOrder2(_1344, propose(_1344,_1346)) :- % level in dependency graph: 1, processing order in component: 1
+     person(_1344),motion(_1346).
+
+cachingOrder2(_1326, second(_1326,_1328)) :- % level in dependency graph: 1, processing order in component: 1
+     person(_1326),motion(_1328).
+
+cachingOrder2(_1308, close_ballot(_1308,_1310)) :- % level in dependency graph: 1, processing order in component: 1
+     person(_1308),motion(_1310).
+
+cachingOrder2(_1288, declare(_1288,_1290,_1292)) :- % level in dependency graph: 1, processing order in component: 1
+     person(_1288),motion(_1290).
+
+cachingOrder2(_1268, vote(_1268,_1270,_1272)) :- % level in dependency graph: 1, processing order in component: 1
+     person(_1268),motion(_1270).
+
+cachingOrder2(_1868, status(_1868)=proposed) :- % level in dependency graph: 2, processing order in component: 1
+     queryMotion(_1868).
+
+cachingOrder2(_1884, status(_1884)=voting) :- % level in dependency graph: 2, processing order in component: 2
+     queryMotion(_1884).
+
+cachingOrder2(_1900, status(_1900)=voted) :- % level in dependency graph: 2, processing order in component: 3
+     queryMotion(_1900).
+
+cachingOrder2(_1916, status(_1916)=null) :- % level in dependency graph: 2, processing order in component: 4
+     queryMotion(_1916).
+
+cachingOrder2(_2500, voted(_2500,_2502)=nay) :- % level in dependency graph: 3, processing order in component: 1
+     person(_2500),role_of(_2500,voter),queryMotion(_2502).
+
+cachingOrder2(_2518, voted(_2518,_2520)=aye) :- % level in dependency graph: 3, processing order in component: 2
+     person(_2518),role_of(_2518,voter),queryMotion(_2520).
+
+cachingOrder2(_2444, outcome(_2444)=not_carried) :- % level in dependency graph: 3, processing order in component: 1
+     queryMotion(_2444).
+
+cachingOrder2(_2460, outcome(_2460)=carried) :- % level in dependency graph: 3, processing order in component: 2
+     queryMotion(_2460).
+
+cachingOrder2(_2406, auxPerCloseBallot(_2406)=true) :- % level in dependency graph: 3, processing order in component: 1
+     queryMotion(_2406).
+
+cachingOrder2(_2406, auxPerCloseBallot(_2406)=false) :- % level in dependency graph: 3, processing order in component: 2
+     queryMotion(_2406).
+
+cachingOrder2(_3108, per(close_ballot(_3108,_3110))=false) :- % level in dependency graph: 4, processing order in component: 1
+     person(_3108),role_of(_3108,chair),queryMotion(_3110).
+
+cachingOrder2(_3130, per(close_ballot(_3130,_3132))=true) :- % level in dependency graph: 4, processing order in component: 2
+     person(_3130),role_of(_3130,chair),queryMotion(_3132).
+
+cachingOrder2(_3080, auxMotionOutcomeEvent(_3080,_3082)) :- % level in dependency graph: 4, processing order in component: 1
+     queryMotion(_3080).
+
+cachingOrder2(_3564, obl(declare(_3564,_3566,_3730))=false) :- % level in dependency graph: 5, processing order in component: 1
+     person(_3564),role_of(_3564,chair),queryMotion(_3566).
+
+cachingOrder2(_3588, obl(declare(_3588,_3590,_3888))=true) :- % level in dependency graph: 5, processing order in component: 2
+     person(_3588),role_of(_3588,chair),queryMotion(_3590).
+
+cachingOrder2(_3978, sanctioned(_3978)=true) :- % level in dependency graph: 6, processing order in component: 1
+     person(_3978),role_of(_3978,chair).
+
+cachingOrder2(_3978, sanctioned(_3978)=false) :- % level in dependency graph: 6, processing order in component: 2
+     person(_3978),role_of(_3978,chair).
+
+collectGrounds([propose(_402,_416), second(_402,_416), close_ballot(_402,_416), declare(_402,_416,_418), vote(_402,_416,_418)],person(_402)).
+
+dgrounded(voted(_1036,_1038)=aye, person(_1036)).
+dgrounded(voted(_980,_982)=nay, person(_980)).
+dgrounded(per(close_ballot(_796,_798))=true, person(_796)).
+dgrounded(per(close_ballot(_736,_738))=false, person(_736)).
+dgrounded(obl(declare(_674,_676,carried))=true, person(_674)).
+dgrounded(obl(declare(_612,_614,carried))=false, person(_612)).
+dgrounded(sanctioned(_564)=true, person(_564)).
+dgrounded(sanctioned(_520)=false, person(_520)).

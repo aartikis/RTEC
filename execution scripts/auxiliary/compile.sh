@@ -50,14 +50,26 @@ fi
 
 Compiler=..${sep}src${sep}compiler.prolog
 
-swipl -l ${Compiler} -g
-"compileED('${event_description}','${dependency_graph_dot_file}',$events_flag,$optimisation_flag),halt."
-status=$?
-if command -v dot >/dev/null 2>&1; then
-    dot -o $dependency_graph_png_file -T png $dependency_graph_dot_file
+
+if [ -z $dependency_graph ]
+then
+	swipl -l ${Compiler} -g "compileED('${event_description}',$optimisation_flag),halt." # && echo "Compiled event description: ${event_description}."
 else
-    echo "Warning: Graphviz 'dot' not found; skipped ${dependency_graph_png_file}"
->&2
+	swipl -l ${Compiler} -g "compileED('${event_description}','${dependency_graph_dot_file}',$events_flag,$optimisation_flag),halt." # && echo "Compiled event description: ${event_description}."
 fi
-exit $status
+
+if [ -n "$dependency_graph" ]; then
+    if command -v dot >/dev/null 2>&1; then
+        dot -o "$dependency_graph_png_file" -T png "$dependency_graph_dot_file"
+    else
+        printf "Warning: Graphviz 'dot' not found; skipped %s\n" \
+            "$dependency_graph_png_file" >&2
+    fi
+fi
+
+#if command -v dot >/dev/null 2>&1; then
+#	dot -o $dependency_graph_png_file -T png $dependency_graph_dot_file # && echo "Dependency graph: ${dependency_graph_png_file}."
+#else
+    #echo "Warning: Graphviz 'dot' not found; skipped ${dependency_graph_png_file}">&2
+#fi
 

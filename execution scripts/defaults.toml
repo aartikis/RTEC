@@ -111,10 +111,10 @@ stream_rate = 1
 event_description = '../examples/voting/resources/patterns/rules.prolog'
 background_knowledge = ['../examples/voting/dataset/auxiliary/voting_static_generator.prolog']
 # Output Specification Parameters
-output_mode = "fifo"
+output_mode = "file"
 results_directory = "../examples/voting/results"
 # Compiler parameters
-dependency_graph_flag = false
+dependency_graph_flag = true
 dependency_graph_directory = '../examples/voting/resources/graphs'
 include_input = false
 definition_optimisation = false
